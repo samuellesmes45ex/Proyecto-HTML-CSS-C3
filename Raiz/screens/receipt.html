@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Receipt — UberX × SpaceX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/app.css" />
+  <link rel="stylesheet" href="../css/utils.css" />
+  <style>
+    .receipt {
+      padding: 0 var(--screen-padding-x) 100px;
+      animation: fadeInUp var(--duration) var(--ease) both;
+    }
+
+    /* Card blanca (como mockup) */
+    .receipt__card {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: var(--space-6) var(--space-5);
+      box-shadow: 0 8px 40px rgba(0,0,0,.3);
+      color: #1a1a2e;
+    }
+    .receipt__amount {
+      font-size: clamp(2rem, 8vw, var(--fz-3xl));
+      font-weight: var(--fw-bold); color: #1a1a2e;
+      text-align: center; margin-bottom: var(--space-1);
+    }
+    .receipt__subtitle { text-align:center; font-size:var(--fz-sm); color:#888; }
+    .receipt__date     { text-align:center; font-size:var(--fz-xs); color:#aaa; margin-bottom:var(--space-4); }
+
+    .divider { height:1px; background:#e8e8e8; margin:var(--space-4) 0; }
+
+    .receipt__section {
+      font-size:var(--fz-xs); font-weight:var(--fw-semibold);
+      color:var(--accent); text-transform:uppercase;
+      letter-spacing:.08em; margin-bottom:var(--space-3);
+    }
+
+    /* Flight row */
+    .receipt__flight {
+      display:flex; align-items:center; justify-content:space-between;
+      gap:var(--space-3); margin-bottom:var(--space-4);
+    }
+    .receipt__airport { text-align:center; flex:1; }
+    .receipt__iata {
+      font-size:var(--fz-lg); font-weight:var(--fw-bold); color:#1a1a2e;
+      display:flex; align-items:center; justify-content:center; gap:var(--space-1);
+    }
+    .receipt__time { font-size:var(--fz-xs); color:#888; margin-top:2px; }
+    .receipt__arrow { font-size:1.2rem; color:var(--accent); flex-shrink:0; }
+
+    /* Rows */
+    .receipt__rows { display:flex; flex-direction:column; }
+    .receipt__row {
+      display:flex; justify-content:space-between; align-items:center;
+      padding:var(--space-2) 0; font-size:var(--fz-sm);
+    }
+    .receipt__row-label { color:#999; }
+    .receipt__row-value { color:#1a1a2e; font-weight:var(--fw-medium); }
+    .receipt__row--total .receipt__row-label { color:#1a1a2e; font-weight:var(--fw-bold); font-size:var(--fz-base); }
+    .receipt__row--total .receipt__row-value { color:var(--accent); font-weight:var(--fw-bold); font-size:var(--fz-lg); }
+    .receipt__row-icon { display:flex; align-items:center; gap:var(--space-2); color:#999; }
+    .receipt__badge {
+      background:rgba(108,92,231,.12); color:var(--accent);
+      border-radius:var(--radius-full); padding:3px 12px;
+      font-size:var(--fz-xs); font-weight:var(--fw-semibold);
+    }
+
+    /* Footer */
+    .receipt__footer {
+      position:fixed; bottom:0; left:50%; transform:translateX(-50%);
+      width:100%; max-width:var(--device-width);
+      display:flex; justify-content:space-around; align-items:center;
+      padding:var(--space-3) var(--screen-padding-x);
+      background:rgba(10,12,27,.92);
+      backdrop-filter:blur(var(--blur));
+      -webkit-backdrop-filter:blur(var(--blur));
+      border-top:1px solid var(--glass-border);
+    }
+    .receipt__action {
+      display:flex; flex-direction:column; align-items:center; gap:4px;
+      font-size:var(--fz-xs); color:var(--text-2);
+      background:none; border:none; cursor:pointer;
+      padding:var(--space-2) var(--space-3);
+      border-radius:var(--radius-md);
+      transition:color var(--duration-fast) var(--ease),
+                 background var(--duration-fast) var(--ease);
+    }
+    .receipt__action:hover { color:var(--accent-light); background:var(--glass); }
+    .receipt__action-icon { font-size:1.3rem; }
+
+    /* ════════════════════
+       RESPONSIVE
+    ════════════════════ */
+
+    /* Tablet+: card más centrada con más padding */
+    @media (min-width: 480px) {
+      .receipt__card { padding: var(--space-7) var(--space-6); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity:0; transform:translateY(16px) }
+      to   { opacity:1; transform:translateY(0) }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-frame">
+    <div class="app-frame__device starfield">
+
+      <header class="screen-header">
+        <a href="payment-methods.html" class="screen-header__back" aria-label="Volver">←</a>
+        <h1 class="screen-header__title">Receipt</h1>
+      </header>
+
+      <main class="receipt">
+        <div class="receipt__card">
+
+          <p class="receipt__amount">$859.50</p>
+          <p class="receipt__subtitle">Airline Name</p>
+          <p class="receipt__date">15th Oct 2024, 08:15 AM</p>
+
+          <div class="divider"></div>
+
+          <p class="receipt__section">Flight Details</p>
+          <div class="receipt__flight">
+            <div class="receipt__airport">
+              <p class="receipt__iata"><span aria-hidden="true">✈️</span> JFK</p>
+              <p class="receipt__time">10:30 AM</p>
+            </div>
+            <span class="receipt__arrow" aria-hidden="true">→</span>
+            <div class="receipt__airport">
+              <p class="receipt__iata">LAX <span aria-hidden="true">🛬</span></p>
+              <p class="receipt__time">01:45 PM</p>
+            </div>
+          </div>
+
+          <dl class="receipt__rows">
+            <div class="receipt__row">
+              <dt class="receipt__row-label">Flight Number</dt>
+              <dd class="receipt__row-value" style="font-family:var(--font-mono)">AN023</dd>
+            </div>
+            <div class="receipt__row">
+              <dt class="receipt__row-label">Seat</dt>
+              <dd class="receipt__row-value" style="font-family:var(--font-mono)">24A</dd>
+            </div>
+            <div class="divider"></div>
+            <div class="receipt__row">
+              <dt class="receipt__row-label">Fare</dt>
+              <dd class="receipt__row-value">$780.00</dd>
+            </div>
+            <div class="receipt__row">
+              <dt class="receipt__row-label">Taxes &amp; Fees</dt>
+              <dd class="receipt__row-value">$79.50</dd>
+            </div>
+            <div class="receipt__row receipt__row--total">
+              <dt class="receipt__row-label">Total</dt>
+              <dd class="receipt__row-value">$859.50</dd>
+            </div>
+            <div class="divider"></div>
+            <div class="receipt__row">
+              <dt class="receipt__row-icon"><span aria-hidden="true">💳</span> Payment Method</dt>
+              <dd class="receipt__row-value">Amex •••• 5678</dd>
+            </div>
+            <div class="receipt__row">
+              <dt class="receipt__row-icon"><span aria-hidden="true">🏷️</span> Category</dt>
+              <dd><span class="receipt__badge">Travel</span></dd>
+            </div>
+          </dl>
+        </div>
+      </main>
+
+      <footer class="receipt__footer" aria-label="Acciones del recibo">
+        <button class="receipt__action" aria-label="Compartir">
+          <span class="receipt__action-icon" aria-hidden="true">📤</span>Share
+        </button>
+        <button class="receipt__action" aria-label="Descargar">
+          <span class="receipt__action-icon" aria-hidden="true">⬇️</span>Download
+        </button>
+        <button class="receipt__action" aria-label="Categorizar">
+          <span class="receipt__action-icon" aria-hidden="true">✏️</span>Categorize
+        </button>
+      </footer>
+
+    </div>
+  </div>
+</body>
+</html>
