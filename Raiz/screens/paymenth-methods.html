@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Methods — UberX × SpaceX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/app.css" />
+  <link rel="stylesheet" href="../css/utils.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <style>
+    .payment {
+      padding: 0 var(--screen-padding-x) var(--space-7);
+      animation: fadeInUp var(--duration) var(--ease) both;
+    }
+
+    /* Search */
+    .search-box { position:relative; margin-bottom:var(--space-5); }
+    .search-box__icon {
+      position:absolute; left:var(--space-4); top:50%; transform:translateY(-50%);
+      color:var(--text-3); pointer-events:none;
+    }
+    .search-box__input {
+      width:100%;
+      background:var(--glass);
+      border:1px solid var(--glass-border);
+      border-radius:var(--radius-full);
+      padding:12px var(--space-5) 12px 2.75rem;
+      color:var(--text-1); font-size:var(--fz-base);
+      transition: border-color var(--duration-fast) var(--ease);
+    }
+    .search-box__input::placeholder { color:var(--text-3); }
+    .search-box__input:focus { border-color:var(--accent); outline:none; }
+
+    /* Lista */
+    .payment__list { display:flex; flex-direction:column; gap:var(--space-3); }
+
+    .payment-card {
+      display:flex; align-items:center; gap:var(--space-3);
+      padding:var(--space-4);
+      background:var(--glass);
+      border:1px solid var(--glass-border);
+      border-radius:var(--radius-xl);
+      transition:background var(--duration-fast) var(--ease);
+      cursor:pointer;
+    }
+    .payment-card:hover { background:var(--glass-hover); }
+    .payment-card__icon {
+      width:44px; height:44px;
+      border-radius:var(--radius-md);
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.3rem; flex-shrink:0;
+    }
+    .payment-card__info { flex:1; min-width:0; }
+    .payment-card__name { font-size:var(--fz-base); font-weight:var(--fw-medium); }
+    .payment-card__sub  { font-size:var(--fz-xs); color:var(--text-3); margin-top:2px; }
+    .payment-card__badge {
+      font-size:var(--fz-xs); font-weight:var(--fw-semibold);
+      background:rgba(253,203,110,.18); color:var(--color-warning);
+      border-radius:var(--radius-full); padding:3px 10px; white-space:nowrap;
+    }
+    .payment-card__actions { display:flex; gap:var(--space-2); }
+    .payment-card__btn {
+      width:32px; height:32px;
+      border-radius:var(--radius-full);
+      background:var(--glass); border:1px solid var(--glass-border);
+      display:flex; align-items:center; justify-content:center;
+      font-size:.85rem; color:var(--text-2);
+      transition:background var(--duration-fast) var(--ease),
+                 color var(--duration-fast) var(--ease);
+    }
+    .payment-card__btn:hover { background:var(--glass-hover); color:var(--text-1); }
+    .payment-card__btn--del:hover { color:var(--color-danger); }
+
+    /* CTA */
+    .payment__cta {
+      position:sticky; bottom:var(--space-5);
+      margin-top:var(--space-6);
+    }
+
+    /* ════════════════════
+       RESPONSIVE
+    ════════════════════ */
+
+    /* Tablet: lista en 2 columnas */
+    @media (min-width: 480px) and (max-width: 1023px) {
+      .payment__list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity:0; transform:translateY(16px) }
+      to   { opacity:1; transform:translateY(0) }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-frame">
+    <div class="app-frame__device starfield">
+
+      <header class="screen-header">
+        <a href="travel.html" class="screen-header__back" aria-label="Volver">←</a>
+        <h1 class="screen-header__title">Payment Methods</h1>
+      </header>
+
+      <main class="payment">
+
+        <div class="search-box">
+          <span class="search-box__icon" aria-hidden="true">🔍</span>
+          <input class="search-box__input" type="search"
+            placeholder="Search payment methods"
+            aria-label="Buscar métodos de pago" readonly />
+        </div>
+
+        <ul class="payment__list" role="list">
+          <li>
+            <div class="payment-card" role="button" tabindex="0"
+              aria-label="Tarjeta terminada en 1234, predeterminada">
+              <div class="payment-card__icon" style="background:rgba(255,140,50,.15)" aria-hidden="true">🟠</div>
+              <div class="payment-card__info">
+                <p class="payment-card__name">**** **** **** 1234</p>
+                <p class="payment-card__sub">Expires 12/25</p>
+              </div>
+              <span class="payment-card__badge">Default</span>
+              <div class="payment-card__actions">
+                <button class="payment-card__btn" aria-label="Más opciones">⋮</button>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="payment-card" role="button" tabindex="0"
+              aria-label="Tarjeta terminada en 5678">
+              <div class="payment-card__icon" style="background:rgba(39,174,96,.15)" aria-hidden="true">🟩</div>
+              <div class="payment-card__info">
+                <p class="payment-card__name">**** **** **** 5678</p>
+                <p class="payment-card__sub">Expires 01/26</p>
+              </div>
+              <div class="payment-card__actions">
+                <button class="payment-card__btn" aria-label="Editar">✏️</button>
+                <button class="payment-card__btn payment-card__btn--del" aria-label="Eliminar">🗑️</button>
+              </div>
+            </div>
+          </li>
+          <li>
+            <div class="payment-card" role="button" tabindex="0" aria-label="PayPal">
+              <div class="payment-card__icon" style="background:rgba(74,144,217,.15)" aria-hidden="true">🅿️</div>
+              <div class="payment-card__info">
+                <p class="payment-card__name">PayPal</p>
+                <p class="payment-card__sub">user@email.com</p>
+              </div>
+              <div class="payment-card__actions">
+                <button class="payment-card__btn" aria-label="Editar">✏️</button>
+                <button class="payment-card__btn payment-card__btn--del" aria-label="Eliminar">🗑️</button>
+              </div>
+            </div>
+          </li>
+        </ul>
+
+        <div class="payment__cta">
+          <a href="receipt.html" class="btn btn--primary btn--full">+ Add New Method</a>
+        </div>
+
+      </main>
+    </div>
+  </div>
+</body>
+</html>
