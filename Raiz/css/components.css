@@ -1,0 +1,231 @@
+/* ============================================================
+   UberX × SpaceX — Components
+   css/components.css
+   ============================================================ */
+
+/* ── SEARCH INPUT ── */
+.search-box {
+    position: relative;
+  }
+  .search-box__icon {
+    position: absolute;
+    left: var(--space-4);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-3);
+    pointer-events: none;
+    font-size: 1rem;
+  }
+  .search-box__input {
+    width: 100%;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    padding: 12px var(--space-5) 12px 2.75rem;
+    color: var(--text-1);
+    font-size: var(--fz-base);
+    transition: border-color var(--duration-fast) var(--ease);
+  }
+  .search-box__input::placeholder { color: var(--text-3); }
+  .search-box__input:focus { border-color: var(--accent); }
+  
+  
+  /* ── DESTINATION ITEM ── */
+  .destination-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--glass-border);
+    text-decoration: none;
+    color: var(--text-1);
+    transition: opacity var(--duration-fast) var(--ease);
+  }
+  .destination-item:last-child { border-bottom: none; }
+  .destination-item:hover { opacity: .75; }
+  
+  .destination-item__thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    flex-shrink: 0;
+  }
+  .destination-item__name { font-size: var(--fz-base); font-weight: var(--fw-medium); }
+  .destination-item__sub  { font-size: var(--fz-xs); color: var(--text-3); margin-top: 2px; }
+  
+  
+  /* ── PAYMENT CARD ── */
+  .payment-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    transition: background var(--duration-fast) var(--ease);
+    cursor: pointer;
+  }
+  .payment-card:hover { background: var(--glass-hover); }
+  
+  .payment-card__icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .payment-card__info { flex: 1; min-width: 0; }
+  .payment-card__name { font-size: var(--fz-base); font-weight: var(--fw-medium); }
+  .payment-card__sub  { font-size: var(--fz-xs); color: var(--text-3); margin-top: 2px; }
+  
+  .payment-card__badge {
+    font-size: var(--fz-xs);
+    font-weight: var(--fw-semibold);
+    background: rgba(253, 203, 110, .18);
+    color: var(--color-warning);
+    border-radius: var(--radius-full);
+    padding: 3px 10px;
+    white-space: nowrap;
+  }
+  
+  .payment-card__actions {
+    display: flex;
+    gap: var(--space-2);
+    margin-left: var(--space-2);
+  }
+  .payment-card__action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-full);
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .85rem;
+    color: var(--text-2);
+    transition: background var(--duration-fast) var(--ease),
+                color var(--duration-fast) var(--ease);
+  }
+  .payment-card__action-btn:hover { background: var(--glass-hover); color: var(--text-1); }
+  .payment-card__action-btn--danger:hover { color: var(--color-danger); }
+  
+  
+  /* ── SWIPE TO CONFIRM ── */
+  .swipe-confirm {
+    position: relative;
+    height: 54px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+  }
+  .swipe-confirm__fill {
+    position: absolute;
+    inset: 0;
+    width: 40px; /* ancho del thumb inicial */
+    background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+    border-radius: var(--radius-full);
+    transition: width var(--duration-fast) linear;
+    pointer-events: none;
+  }
+  .swipe-confirm__label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fz-sm);
+    font-weight: var(--fw-medium);
+    color: var(--text-2);
+    pointer-events: none;
+    gap: var(--space-2);
+  }
+  .swipe-confirm input[type="range"] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: grab;
+    z-index: 2;
+  }
+  .swipe-confirm input[type="range"]:active { cursor: grabbing; }
+  
+  
+  /* ── RECEIPT ROW ── */
+  .receipt-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: var(--fz-sm);
+    padding: var(--space-2) 0;
+  }
+  .receipt-row__label { color: var(--text-3); }
+  .receipt-row__value { color: var(--text-1); font-weight: var(--fw-medium); }
+  .receipt-row--total .receipt-row__label {
+    color: var(--text-1);
+    font-weight: var(--fw-bold);
+    font-size: var(--fz-base);
+  }
+  .receipt-row--total .receipt-row__value {
+    color: var(--accent-light);
+    font-weight: var(--fw-bold);
+    font-size: var(--fz-lg);
+  }
+  
+  .divider {
+    height: 1px;
+    background: var(--glass-border);
+    margin: var(--space-3) 0;
+  }
+  
+  
+  /* ── SHIP ITEM (Travel sheet) ── */
+  .ship-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--glass-border);
+    transition: background var(--duration-fast) var(--ease),
+                border-color var(--duration-fast) var(--ease);
+    cursor: pointer;
+  }
+  .ship-item:hover { background: var(--glass-hover); }
+  .ship-item--active {
+    background: rgba(108,92,231,.15);
+    border-color: var(--accent);
+  }
+  
+  .ship-item__thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background: rgba(108,92,231,.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+  .ship-item__name { font-size: var(--fz-base); font-weight: var(--fw-medium); }
+  .ship-item__sub  { font-size: var(--fz-xs); color: var(--text-3); margin-top: 2px; }
+  .ship-item__price {
+    margin-left: auto;
+    font-size: var(--fz-base);
+    font-weight: var(--fw-bold);
+    color: var(--accent-light);
+    white-space: nowrap;
+  }
+  
