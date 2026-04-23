@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home — UberX × SpaceX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/app.css" />
+  <link rel="stylesheet" href="../css/utils.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <style>
+    .home {
+      padding: var(--space-5) var(--screen-padding-x);
+      padding-bottom: calc(var(--bottom-nav-height) + var(--space-6));
+      animation: fadeInUp var(--duration) var(--ease) both;
+    }
+
+    /* ── Header ── */
+    .home__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-5);
+    }
+    .home__greeting-label {
+      font-size: var(--fz-xs);
+      color: var(--text-3);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .home__greeting-name {
+      font-size: var(--fz-lg);
+      font-weight: var(--fw-bold);
+      margin-top: 2px;
+    }
+    .home__avatar {
+      width: 44px; height: 44px;
+      border-radius: var(--radius-full);
+      border: 2px solid var(--accent);
+      background: rgba(108,92,231,.25);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: var(--fw-bold);
+      font-size: var(--fz-base);
+      color: var(--accent-light);
+      flex-shrink: 0;
+    }
+
+    /* ── Banner ── */
+    .home__banner {
+      background: var(--glass);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-4) var(--space-5);
+      margin-bottom: var(--space-5);
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      overflow: hidden;
+      position: relative;
+    }
+    .home__banner::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(108,92,231,.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .home__banner-title {
+      font-size: var(--fz-base);
+      font-weight: var(--fw-semibold);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .home__banner-link { font-size: var(--fz-xs); color: var(--accent-light); }
+    .home__banner-img  { font-size: 3.5rem; flex-shrink: 0; line-height: 1; }
+
+    /* ── Acciones rápidas ── */
+    .home__actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+    }
+    .home__action {
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-4) var(--space-2);
+      display: flex; flex-direction: column;
+      align-items: center; gap: var(--space-2);
+      text-decoration: none; color: var(--text-1);
+      transition:
+        background var(--duration-fast) var(--ease),
+        border-color var(--duration-fast) var(--ease),
+        transform var(--duration-fast) var(--ease);
+    }
+    .home__action:hover {
+      background: var(--glass-hover);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+    .home__action-icon  { font-size: 2rem; }
+    .home__action-label { font-size: var(--fz-sm); font-weight: var(--fw-semibold); }
+
+    /* ── Search ── */
+    .home__search { position: relative; margin-bottom: var(--space-5); }
+    .home__search-input {
+      width: 100%;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-full);
+      padding: 12px var(--space-5) 12px 2.75rem;
+      color: var(--text-1);
+      font-size: var(--fz-base);
+      transition: border-color var(--duration-fast) var(--ease);
+    }
+    .home__search-input::placeholder { color: var(--text-3); }
+    .home__search-input:focus { border-color: var(--accent); outline: none; }
+    .home__search-icon {
+      position: absolute; left: var(--space-4);
+      top: 50%; transform: translateY(-50%);
+      color: var(--text-3); pointer-events: none;
+    }
+    .home__search-time {
+      position: absolute; right: var(--space-4);
+      top: 50%; transform: translateY(-50%);
+      font-size: var(--fz-xs); color: var(--text-3);
+      pointer-events: none;
+    }
+
+    /* ── Destinos ── */
+    .home__section-title {
+      font-size: var(--fz-xs);
+      font-weight: var(--fw-semibold);
+      color: var(--text-3);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: var(--space-2);
+    }
+    .destination-item {
+      display: flex; align-items: center; gap: var(--space-4);
+      padding: var(--space-4) 0;
+      border-bottom: 1px solid var(--glass-border);
+      text-decoration: none; color: var(--text-1);
+      transition: opacity var(--duration-fast) var(--ease);
+    }
+    .destination-item:last-child { border-bottom: none; }
+    .destination-item:hover { opacity: .7; }
+    .destination-item__thumb {
+      width: 48px; height: 48px;
+      border-radius: var(--radius-full);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; flex-shrink: 0;
+    }
+    .destination-item__name { font-size: var(--fz-base); font-weight: var(--fw-medium); }
+    .destination-item__sub  { font-size: var(--fz-xs); color: var(--text-3); margin-top: 2px; }
+
+    /* ════════════════════
+       RESPONSIVE
+    ════════════════════ */
+
+    /* Tablet (480–1023px): lista en 2 columnas */
+    @media (min-width: 480px) and (max-width: 1023px) {
+      .destinations-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-3);
+      }
+      .destination-item {
+        border-bottom: none;
+        border-radius: var(--radius-lg);
+        background: var(--glass);
+        padding: var(--space-3);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity:0; transform:translateY(16px) }
+      to   { opacity:1; transform:translateY(0) }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-frame">
+    <div class="app-frame__device starfield">
+      <main class="home">
+
+        <header class="home__header">
+          <div>
+            <p class="home__greeting-label">Good morning</p>
+            <h1 class="home__greeting-name">William Teig</h1>
+          </div>
+          <div class="home__avatar" aria-label="Avatar">W</div>
+        </header>
+
+        <div class="home__banner" role="note">
+          <div style="flex:1">
+            <p class="home__banner-title">Always Wear Your Helmet<br>When Traveling In Space</p>
+            <a href="#" class="home__banner-link">About Safe Space Flight ›</a>
+          </div>
+          <div class="home__banner-img" aria-hidden="true">👨‍🚀</div>
+        </div>
+
+        <nav aria-label="Acciones rápidas">
+          <div class="home__actions">
+            <a href="travel.html" class="home__action">
+              <span class="home__action-icon" aria-hidden="true">🚀</span>
+              <span class="home__action-label">Travel</span>
+            </a>
+            <a href="travel.html" class="home__action">
+              <span class="home__action-icon" aria-hidden="true">🪐</span>
+              <span class="home__action-label">Explore</span>
+            </a>
+            <a href="payment-methods.html" class="home__action">
+              <span class="home__action-icon" aria-hidden="true">📋</span>
+              <span class="home__action-label">Book</span>
+            </a>
+          </div>
+        </nav>
+
+        <div class="home__search">
+          <span class="home__search-icon" aria-hidden="true">🔍</span>
+          <input class="home__search-input" type="search"
+            placeholder="Where to...?" aria-label="Buscar destino" />
+          <span class="home__search-time" aria-hidden="true">🕐 Now ▾</span>
+        </div>
+
+        <h2 class="home__section-title">Destinations</h2>
+        <ul class="destinations-grid" role="list">
+          <li>
+            <a href="travel.html" class="destination-item">
+              <div class="destination-item__thumb" style="background:rgba(74,144,217,.15)">🌍</div>
+              <div>
+                <p class="destination-item__name">Earth</p>
+                <p class="destination-item__sub">Solar System, Planet 4</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="travel.html" class="destination-item">
+              <div class="destination-item__thumb" style="background:rgba(192,57,43,.15)">🔴</div>
+              <div>
+                <p class="destination-item__name">Mars</p>
+                <p class="destination-item__sub">Solar System, Planet 5</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="travel.html" class="destination-item">
+              <div class="destination-item__thumb" style="background:rgba(39,174,96,.15)">🛸</div>
+              <div>
+                <p class="destination-item__name">International Space Station</p>
+                <p class="destination-item__sub">Low Earth Orbit</p>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="travel.html" class="destination-item">
+              <div class="destination-item__thumb" style="background:rgba(127,140,141,.15)">🌕</div>
+              <div>
+                <p class="destination-item__name">Moon</p>
+                <p class="destination-item__sub">Near Earth Object</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+
+      </main>
+
+      <nav class="bottom-nav" aria-label="Navegación principal">
+        <a href="home.html" class="bottom-nav__item bottom-nav__item--active" aria-current="page">
+          <span class="bottom-nav__icon" aria-hidden="true">🏠</span>Home
+        </a>
+        <div class="bottom-nav__divider" aria-hidden="true"></div>
+        <a href="travel.html" class="bottom-nav__item">
+          <span class="bottom-nav__icon" aria-hidden="true">🚀</span>Journeys
+        </a>
+      </nav>
+    </div>
+  </div>
+</body>
+</html>
