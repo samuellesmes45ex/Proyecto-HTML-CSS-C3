@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Booking — UberX × SpaceX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/app.css" />
+  <link rel="stylesheet" href="../css/utils.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <style>
+    .booking {
+      padding: 0 var(--screen-padding-x) var(--space-7);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      animation: fadeInUp var(--duration) var(--ease) both;
+    }
+
+    .booking__summary {
+      background: var(--glass);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-5);
+    }
+    .booking__route {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--space-4);
+    }
+    .booking__planet { text-align: center; }
+    .booking__planet-icon { font-size: 2.5rem; margin-bottom: var(--space-1); }
+    .booking__planet-name { font-size: var(--fz-base); font-weight: var(--fw-semibold); }
+    .booking__route-arrow { font-size: 1.5rem; color: var(--accent-light); }
+
+    .booking__detail-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--fz-sm);
+      padding: var(--space-2) 0;
+      border-bottom: 1px solid var(--glass-border);
+    }
+    .booking__detail-row:last-child { border-bottom: none; }
+    .booking__detail-label { color: var(--text-3); }
+    .booking__detail-value { color: var(--text-1); font-weight: var(--fw-medium); }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-frame">
+    <div class="app-frame__device starfield">
+
+      <header class="screen-header">
+        <a href="travel.html" class="screen-header__back" aria-label="Volver">←</a>
+        <h1 class="screen-header__title">Booking</h1>
+      </header>
+
+      <main class="booking">
+
+        <div class="booking__summary">
+          <div class="booking__route">
+            <div class="booking__planet">
+              <p class="booking__planet-icon" aria-hidden="true">🌍</p>
+              <p class="booking__planet-name">Earth</p>
+            </div>
+            <span class="booking__route-arrow" aria-hidden="true">→</span>
+            <div class="booking__planet">
+              <p class="booking__planet-icon" aria-hidden="true">🔴</p>
+              <p class="booking__planet-name">Mars</p>
+            </div>
+          </div>
+
+          <div class="booking__detail-row">
+            <span class="booking__detail-label">Vehicle</span>
+            <span class="booking__detail-value">Crew Dragon</span>
+          </div>
+          <div class="booking__detail-row">
+            <span class="booking__detail-label">Departure</span>
+            <span class="booking__detail-value">12/03/53, 19:30</span>
+          </div>
+          <div class="booking__detail-row">
+            <span class="booking__detail-label">Duration</span>
+            <span class="booking__detail-value">18 Days, 13 Hours</span>
+          </div>
+          <div class="booking__detail-row">
+            <span class="booking__detail-label">Price</span>
+            <span class="booking__detail-value" style="color:var(--accent-light)">48.5 ◈</span>
+          </div>
+        </div>
+
+        <a href="payment-methods.html" class="btn btn--primary btn--full">
+          Proceed to Payment
+        </a>
+        <a href="travel.html" class="btn btn--secondary btn--full">
+          Change Vehicle
+        </a>
+
+      </main>
+
+    </div>
+  </div>
+</body>
+</html>
