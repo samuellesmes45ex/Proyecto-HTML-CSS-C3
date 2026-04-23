@@ -1,0 +1,42 @@
+/* ============================================================
+   UberX × SpaceX — Utils
+   css/utils.css  |  importar después de app.css
+   ============================================================ */
+
+   .flex         { display: flex; }
+   .flex-col     { display: flex; flex-direction: column; }
+   .flex-center  { display: flex; align-items: center; justify-content: center; }
+   .flex-between { display: flex; align-items: center; justify-content: space-between; }
+   .flex-1       { flex: 1; }
+   .gap-2        { gap: var(--space-2); }
+   .gap-3        { gap: var(--space-3); }
+   .gap-4        { gap: var(--space-4); }
+   
+   .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-3); }
+   
+   .container {
+     width: 100%;
+     padding-inline: var(--screen-padding-x);
+   }
+   
+   .mt-2 { margin-top: var(--space-2); }
+   .mt-3 { margin-top: var(--space-3); }
+   .mt-4 { margin-top: var(--space-4); }
+   .mt-5 { margin-top: var(--space-5); }
+   .mb-4 { margin-bottom: var(--space-4); }
+   .mb-5 { margin-bottom: var(--space-5); }
+   
+   .text-sm     { font-size: var(--fz-sm); }
+   .text-lg     { font-size: var(--fz-lg); }
+   .text-xl     { font-size: var(--fz-xl); }
+   .text-center { text-align: center; }
+   .text-muted  { color: var(--text-2); }
+   .text-hint   { color: var(--text-3); }
+   .text-accent { color: var(--accent-light); }
+   .font-bold   { font-weight: var(--fw-bold); }
+   
+   .w-full        { width: 100%; }
+   .rounded-full  { border-radius: var(--radius-full); }
+   .overflow-h    { overflow: hidden; }
+   
